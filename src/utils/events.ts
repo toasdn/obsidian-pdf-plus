@@ -3,7 +3,7 @@ import { App, Component, Keymap, Platform } from 'obsidian';
 
 
 export function hookInternalLinkMouseEventHandlers(app: App, containerEl: HTMLElement, sourcePath: string) {
-    containerEl.querySelectorAll('a.internal-link').forEach((el) => {
+    containerEl.querySelectorAll<HTMLAnchorElement>('a.internal-link').forEach((el) => {
         el.addEventListener('click', (evt: MouseEvent) => {
             evt.preventDefault();
             const linktext = el.getAttribute('href');

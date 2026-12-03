@@ -2,7 +2,7 @@ import { TFile, normalizePath, parseLinktext, Pos, Notice, Reference, RGB, Front
 import { PDFDocument } from '@cantoo/pdf-lib';
 
 import { PDFPlusLibSubmodule } from './submodule';
-import { range, encodeLinktext } from 'utils';
+import { range, encodeLinktext, toArrayBuffer } from 'utils';
 import { PDFPageLabels } from './page-labels';
 import { PDFOutlines } from './outlines';
 
@@ -112,7 +112,7 @@ export class PDFFileOperator extends PDFPlusLibSubmodule {
 
     /** Write the content of `pdfDoc` into the specified file. If the file does not exist, it will be created. */
     async write(path: string, pdfDoc: PDFDocument, existOk: boolean): Promise<TFile | null> {
-        const buffer = await pdfDoc.save();
+        const buffer = toArrayBuffer(await pdfDoc.save());
         const file = this.app.vault.getAbstractFileByPath(path);
 
         if (file instanceof TFile) {

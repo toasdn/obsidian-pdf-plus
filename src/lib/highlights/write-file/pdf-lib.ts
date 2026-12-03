@@ -2,7 +2,7 @@ import { RGB, TFile } from 'obsidian';
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNull, PDFNumber, PDFPage, PDFRef, PDFString } from '@cantoo/pdf-lib';
 
 import { PDFPlusLibSubmodule } from 'lib/submodule';
-import { formatAnnotationID, getBorderRadius, hexToRgb } from 'utils';
+import { formatAnnotationID, getBorderRadius, hexToRgb, toArrayBuffer } from 'utils';
 import { Rect, DestArray } from 'typings';
 import { IPdfIo, TextMarkupAnnotationSubtype } from '.';
 
@@ -62,7 +62,8 @@ export class PdfLibIO extends PDFPlusLibSubmodule implements IPdfIo {
                 Dest = PDFString.of(dest);
             } else {
                 const targetPageRef = pdfDoc.getPage(dest[0]).ref;
-                Dest = [targetPageRef, dest[1], ...dest.slice(2).map((num: number | null): PDFNumber | typeof PDFNull => typeof num === 'number' ? PDFNumber.of(num) : PDFNull)];
+                const [, , ...params] = dest;
+                Dest = [targetPageRef, dest[1], ...params.map((num): PDFNumber | typeof PDFNull => typeof num === 'number' ? PDFNumber.of(num) : PDFNull)];
             }
 
             const ref = this.addAnnotation(page, {
@@ -85,7 +86,7 @@ export class PdfLibIO extends PDFPlusLibSubmodule implements IPdfIo {
 
         const ret = await fn(pdfDoc);
 
-        await this.app.vault.modifyBinary(file, await pdfDoc.save());
+        await this.app.vault.modifyBinary(file, toArrayBuffer(await pdfDoc.save()));
         return ret;
     }
 

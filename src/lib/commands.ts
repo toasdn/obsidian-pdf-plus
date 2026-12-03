@@ -4,7 +4,7 @@ import { PDFPlusLibSubmodule } from './submodule';
 import { PDFComposerModal, PDFCreateModal, PDFPageDeleteModal, PDFPageLabelEditModal, PDFOutlineTitleModal, DummyFileModal } from 'modals';
 import { PDFOutlines } from './outlines';
 import { TemplateProcessor } from 'template';
-import { getObsidianDebugInfo, getStyleSettings, parsePDFSubpath } from 'utils';
+import { getObsidianDebugInfo, getStyleSettings, parsePDFSubpath, toArrayBuffer } from 'utils';
 import { DestArray } from 'typings';
 import { PDFPlusSettingTab } from 'settings';
 import { SidebarView } from 'pdfjs-enums';
@@ -745,7 +745,7 @@ export class PDFPlusCommands extends PDFPlusLibSubmodule {
         new PDFCreateModal(this.plugin)
             .askOptions()
             .then(async (doc) => {
-                const file = await this.app.vault.createBinary(path, await doc.save());
+                const file = await this.app.vault.createBinary(path, toArrayBuffer(await doc.save()));
                 const leaf = this.app.workspace.getLeaf('tab'); // TODO: make this configurable
                 await leaf.openFile(file);
             });
@@ -847,7 +847,7 @@ export class PDFPlusCommands extends PDFPlusLibSubmodule {
                         .ensureRoot()
                         .sortChildren();
 
-                    await this.app.vault.modifyBinary(file, await doc.save());
+                    await this.app.vault.modifyBinary(file, toArrayBuffer(await doc.save()));
                 });
         }
 

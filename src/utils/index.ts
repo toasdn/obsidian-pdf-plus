@@ -657,3 +657,12 @@ export async function loadComponentAsync(component: Component) {
         await Promise.all(promises);
     }
 }
+
+/** Convert a Uint8Array (or ArrayBuffer) to a standalone ArrayBuffer covering its exact byte range. */
+export function toArrayBuffer(data: Uint8Array | ArrayBuffer): ArrayBuffer {
+    if (data instanceof ArrayBuffer) return data;
+    if (data.buffer instanceof ArrayBuffer && data.byteOffset === 0 && data.byteLength === data.buffer.byteLength) {
+        return data.buffer;
+    }
+    return data.slice().buffer;
+}

@@ -987,13 +987,13 @@ const patchPDFViewerChild = (plugin: PDFPlus, child: PDFViewerChild) => {
             };
         },
         destroyAnnotationPopup(old) {
-            return function () {
+            return function (this: PDFViewerChild) {
                 plugin.lastAnnotationPopupChild = null;
                 return old.call(this);
             };
         },
         onContextMenu(old) {
-            return async function (evt: MouseEvent): Promise<void> {
+            return async function (this: PDFViewerChild, evt: MouseEvent): Promise<void> {
                 if (Platform.isPhone) return;
                 if (Platform.isTablet && !plugin.settings.showContextMenuOnTablet) return;
 
@@ -1140,7 +1140,7 @@ const patchObsidianViewer = (plugin: PDFPlus, pdfViewer: ObsidianViewer) => {
 const patchAppOptions = (plugin: PDFPlus) => {
     plugin.register(around(window.pdfjsViewer.AppOptions, {
         get(old) {
-            return function (...args: any[]) {
+            return function (this: typeof window.pdfjsViewer.AppOptions, ...args: any[]) {
                 const name = args[0];
                 if (['defaultZoomValue', 'scrollModeOnLoad', 'spreadModeOnLoad'].includes(name)) {
                     return plugin.settings[name as keyof PDFPlusSettings];

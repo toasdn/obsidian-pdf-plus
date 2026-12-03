@@ -196,8 +196,8 @@ abstract class NameOrNumberTreeNode<Key extends string | number> {
     }
 
     /** Iterate over leaf nodes (and the root node if it is the only node in the tree). */
-    iterLeaves(callback: (node: NameOrNumberTreeNode<Key>) => any) {
-        const stack: NameOrNumberTreeNode<Key>[] = [this];
+    iterLeaves(callback: (node: this) => any) {
+        const stack: this[] = [this];
         while (stack.length) {
             const node = stack.shift()!;
 
@@ -208,7 +208,7 @@ abstract class NameOrNumberTreeNode<Key extends string | number> {
     }
 
     getLeaves() {
-        const leaves: NameOrNumberTreeNode<Key>[] = [];
+        const leaves: this[] = [];
         this.iterLeaves((node) => leaves.push(node));
         return leaves;
     }
@@ -255,9 +255,9 @@ abstract class NameOrNumberTreeNode<Key extends string | number> {
         // No need to update "Limits".
     }
 
-    iter(callbacks: { enter?: (node: NameOrNumberTreeNode<Key>) => any, leave?: (node: NameOrNumberTreeNode<Key>) => any }) {
+    iter<T extends NameOrNumberTreeNode<Key>>(this: T, callbacks: { enter?: (node: T) => any, leave?: (node: T) => any }) {
         callbacks.enter?.(this);
-        this.kids?.forEach((kid) => kid.iter(callbacks));
+        (this.kids as T[] | null)?.forEach((kid) => kid.iter(callbacks));
         callbacks.leave?.(this);
     }
 

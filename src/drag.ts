@@ -7,7 +7,7 @@
 import { Notice, TFile } from 'obsidian';
 
 import PDFPlus from 'main';
-import { isAncestorOf } from 'utils';
+import { isAncestorOf, toArrayBuffer } from 'utils';
 import { PDFOutlineTreeNode, PDFOutlineViewer, PDFViewerChild } from 'typings';
 import { PDFOutlines } from 'lib/outlines';
 
@@ -65,7 +65,7 @@ export const registerOutlineDrag = async (plugin: PDFPlus, pdfOutlineViewer: PDF
                             destItem.appendChild(itemToMove);
                             destItem.sortChildren();
                             const buffer = await outlines.doc.save();
-                            await app.vault.modifyBinary(file, buffer);
+                            await app.vault.modifyBinary(file, toArrayBuffer(buffer));
                         })();
                     }
 
@@ -107,7 +107,7 @@ export const registerOutlineDrag = async (plugin: PDFPlus, pdfOutlineViewer: PDF
                     root.appendChild(itemToMove);
                     root.sortChildren();
                     const buffer = await outlines.doc.save();
-                    await app.vault.modifyBinary(file, buffer);
+                    await app.vault.modifyBinary(file, toArrayBuffer(buffer));
                 })();
             }
 

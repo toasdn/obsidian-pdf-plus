@@ -305,8 +305,8 @@ export class RectangleCache extends PDFPlusComponent {
 
 export class PDFViewerBacklinkVisualizer extends PDFBacklinkVisualizer implements HoverParent {
     child: PDFViewerChild;
-    domManager: BacklinkDomManager;
-    rectangleCache: RectangleCache;
+    domManager!: BacklinkDomManager;
+    rectangleCache!: RectangleCache;
 
     constructor(plugin: PDFPlus, file: TFile, child: PDFViewerChild) {
         super(plugin, file);

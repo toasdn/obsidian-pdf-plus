@@ -92,8 +92,8 @@ export class DummyFileModal extends PDFPlusModal {
                         'web': 'Web'
                     })
                     .setValue(this.source ?? '')
-                    .onChange((value: 'file' | 'web') => {
-                        this.source = value;
+                    .onChange((value) => {
+                        this.source = value as 'file' | 'web';
                         this.display();
                     });
                 dropdown.selectEl.tabIndex = this.source ? -1 : 0;

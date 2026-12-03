@@ -38,9 +38,9 @@ export class PDFAnnotationEditModal extends PDFAnnotationModal {
     oldValues: Partial<PDFAnnotationDict>;
     newValues: Partial<PDFAnnotationDict>;
     // "Contents" field
-    textarea: TextAreaComponent | null;
-    editorEl: HTMLElement | null;
-    previewEl: HTMLElement | null;
+    textarea: TextAreaComponent | null = null;
+    editorEl: HTMLElement | null = null;
+    previewEl: HTMLElement | null = null;
     // "Save" and "Cancel" buttons
     buttonContainerEl: HTMLElement;
 

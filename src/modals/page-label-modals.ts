@@ -10,7 +10,7 @@ import { PDFDocument } from '@cantoo/pdf-lib';
 import PDFPlus from 'main';
 import { PDFPlusModal } from 'modals';
 import { PAGE_LABEL_NUMBERING_STYLES, PDFPageLabelDict, PDFPageLabels, isPageLabelNumberingStyle } from 'lib/page-labels';
-import { getModifierNameInPlatform } from 'utils';
+import { getModifierNameInPlatform, toArrayBuffer } from 'utils';
 
 
 abstract class PDFPageLabelModal extends PDFPlusModal {
@@ -295,7 +295,7 @@ export class PDFPageLabelEditModal extends PDFPageLabelModal {
                                 if (this.pageLabels.rangeCount() > 0) {
                                     this.pageLabels.setToDocument(this.doc);
                                 } else PDFPageLabels.removeFromDocument(this.doc);
-                                await this.app.vault.modifyBinary(this.file, await this.doc.save());
+                                await this.app.vault.modifyBinary(this.file, toArrayBuffer(await this.doc.save()));
                             } else {
                                 new Notice(`${this.plugin.manifest.name}: Something went wrong.`);
                             }

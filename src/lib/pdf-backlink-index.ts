@@ -9,10 +9,10 @@ export class PDFBacklinkIndex extends PDFPlusComponent {
     file: TFile;
     private events: Events;
 
-    private pagesMap: Map<number, PDFPageBacklinkIndex>;
+    private pagesMap!: Map<number, PDFPageBacklinkIndex>;
 
-    sourcePaths: MultiValuedMap<string, PDFBacklinkCache>;
-    backlinks: Set<PDFBacklinkCache>;
+    sourcePaths!: MultiValuedMap<string, PDFBacklinkCache>;
+    backlinks!: Set<PDFBacklinkCache>;
 
     constructor(plugin: PDFPlus, file: TFile) {
         super(plugin);

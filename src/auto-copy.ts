@@ -5,7 +5,7 @@ import { PDFPlusComponent } from 'lib/component';
 
 
 export class AutoCopyMode extends PDFPlusComponent {
-    iconEl: HTMLElement | null;
+    iconEl: HTMLElement | null = null;
 
     constructor(plugin: PDFPlus) {
         super(plugin);

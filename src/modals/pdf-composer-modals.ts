@@ -9,7 +9,7 @@ export class PDFPageDeleteModal extends PDFPlusModal {
     file: TFile;
     page: number;
     #promise: Promise<boolean>;
-    #resolve: (value: boolean) => void;
+    #resolve!: (value: boolean) => void;
 
     constructor(file: TFile, page: number, ...args: ConstructorParameters<typeof PDFPlusModal>) {
         super(...args);
@@ -88,7 +88,7 @@ export type PageLabelUpdateMethod = keyof typeof PAGE_LABEL_UPDATE_METHODS;
 
 export class PDFComposerModal extends PDFPlusModal {
     #promise: Promise<{ pageLabelUpdateMethod: 'keep' | 'update', inPlace: boolean } | null>;
-    #resolve: (options: { pageLabelUpdateMethod: 'keep' | 'update', inPlace: boolean } | null) => void;
+    #resolve!: (options: { pageLabelUpdateMethod: 'keep' | 'update', inPlace: boolean } | null) => void;
 
     askPageLabelUpdateMethod: boolean;
     defaultMethod: PageLabelUpdateMethod;
@@ -144,8 +144,8 @@ export class PDFComposerModal extends PDFPlusModal {
                     dropdown
                         .addOptions(PAGE_LABEL_UPDATE_METHODS)
                         .setValue(pageLabelUpdateMethod)
-                        .onChange((value: PageLabelUpdateMethod) => {
-                            pageLabelUpdateMethod = value;
+                        .onChange((value) => {
+                            pageLabelUpdateMethod = value as PageLabelUpdateMethod;
                         });
                 });
         }

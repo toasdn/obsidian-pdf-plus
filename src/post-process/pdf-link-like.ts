@@ -117,7 +117,7 @@ abstract class PDFLinkLikePostProcessor implements HoverParent {
             try {
                 linktext = await this.getLinkText(event);
             } catch (e) {
-                if (e.name === 'UnknownErrorException') {
+                if (typeof e === 'object' && e !== null && 'name' in e && e.name === 'UnknownErrorException') {
                     return console.warn(`${this.plugin.manifest.name}: The destination was not found in this document.`);
                 }
                 throw e;

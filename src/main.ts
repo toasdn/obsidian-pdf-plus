@@ -20,14 +20,14 @@ export default class PDFPlus extends Plugin {
 	/** The core internal API. Not intended to be used by other plugins. */
 	lib: PDFPlusLib = new PDFPlusLib(this);
 	/** User's preferences. */
-	settings: PDFPlusSettings;
+	settings!: PDFPlusSettings;
 	/** The plugin setting tab. */
-	settingTab: PDFPlusSettingTab;
+	settingTab!: PDFPlusSettingTab;
 	events: Events = new Events();
 	/** Manages DOMs and event handlers introduced by this plugin. */
-	domManager: DomManager;
+	domManager!: DomManager;
 	/** When loaded, just selecting a range of text in a PDF viewer will run the `copy-link-to-selection` command. */
-	autoCopyMode: AutoCopyMode;
+	autoCopyMode!: AutoCopyMode;
 	/** A ribbon icon to toggle auto-focus mode */
 	autoFocusToggleIconEl: HTMLElement | null = null;
 	/** A ribbon icon to toggle auto-paste mode */
@@ -70,7 +70,7 @@ export default class PDFPlus extends Plugin {
 	/** Stores the file and the explicit destination array corresponding to the last link copied with the "Copy link to current page view" command */
 	lastCopiedDestInfo: { file: TFile, destArray: DestArray } | { file: TFile, destName: string } | null = null;
 	vimrc: string | null = null;
-	citationIdRegex: RegExp;
+	citationIdRegex!: RegExp;
 	/** Maps a `div.pdf-container` element to the corresponding `PDFViewerChild` object. */
 	// In most use cases of this map, the goal is also achieved by using lib.workspace.iteratePDFViewerChild.
 	// However, **before PDF++ 0.40.18**, a PDF embed inside a Canvas text node cannot be handled by the function, so we needed this map.
@@ -80,11 +80,11 @@ export default class PDFPlus extends Plugin {
 	pdfViewerChildren: Map<HTMLElement, PDFViewerChild> = new Map();
 	/** Stores all the shown context menu objects. Used to close all visible menus programatically. */
 	shownMenus: Set<Menu> = new Set();
-	textDivFirstIdx: number;
+	textDivFirstIdx!: number;
 	/** Whether the current version of Obsidian has the focus bug (see https://forum.obsidian.md/t/pdf-view-loses-focus-after-closing-command-palette-causing-some-commands-to-fail-to-run/97973). */
-	obsidianHasFocusBug: boolean;
+	obsidianHasFocusBug!: boolean;
 	/** Whether the current version of Obsidian has the text selection bug (see https://github.com/RyotaUshio/obsidian-pdf-plus/discussions/450). */
-	obsidianHasTextSelectionBug: boolean;
+	obsidianHasTextSelectionBug!: boolean;
 	requiresDataviewInlineFieldsMigration = false;
 	isDebugMode: boolean = false;
 
@@ -147,7 +147,7 @@ export default class PDFPlus extends Plugin {
 				try {
 					await adapter.rmdir(anyStyleInputDir, true);
 				} catch (err) {
-					if (err.code !== 'ENOENT') throw err;
+					if (typeof err !== 'object' || err === null || !('code' in err) || err.code !== 'ENOENT') throw err;
 				}
 			}
 		}

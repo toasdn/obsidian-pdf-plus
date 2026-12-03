@@ -10,7 +10,7 @@ type ErrorReportMethod = 'notice' | 'console.error' | 'console.warn';
 
 export class VimCommandLineMode extends VimBindingsMode {
     dom: HTMLDivElement;
-    inputEl: HTMLInputElement;
+    inputEl!: HTMLInputElement;
     excmds: ExCommand[];
     history: string[] = [];
     historyIndex = 0;

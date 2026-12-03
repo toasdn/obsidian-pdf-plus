@@ -14,7 +14,7 @@ export const patchPagePreview = (plugin: PDFPlus): boolean => {
 
     plugin.register(around(pagePreviewInstance, {
         onLinkHover(old) {
-            return function (hoverParent: HoverParent, targetEl: HTMLElement | null, linktext: string, sourcePath: string, state: any): void {
+            return function (this: typeof pagePreviewInstance, hoverParent: HoverParent, targetEl: HTMLElement | null, linktext: string, sourcePath: string, state: any): void {
                 const { path: linkpath, subpath } = parseLinktext(linktext);
                 const file = app.metadataCache.getFirstLinkpathDest(linkpath, sourcePath);
 

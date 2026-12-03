@@ -146,7 +146,8 @@ export class copyLinkLib extends PDFPlusLibSubmodule {
                 .trim();
         } catch (err) {
             console.error(err);
-            new Notice(`${this.plugin.manifest.name}: Display text format is invalid. Error: ${err.message}`, 3000);
+            const message = err instanceof Error ? err.message : String(err);
+            new Notice(`${this.plugin.manifest.name}: Display text format is invalid. Error: ${message}`, 3000);
         }
     }
 

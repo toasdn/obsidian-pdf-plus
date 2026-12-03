@@ -14,7 +14,7 @@ export type PropRequired<T, Prop extends keyof T> = T & Pick<Required<T>, Prop>;
  */
 export type OverloadParameters<T extends FN> = TupleArrayUnion<filterUnknowns<_Params<T>>>;
 
-type FN = (...args: unknown[]) => unknown;
+type FN = (...args: any[]) => unknown;
 
 // current typescript version infers 'unknown[]' for any additional overloads
 // we can filter them out to get the correct result

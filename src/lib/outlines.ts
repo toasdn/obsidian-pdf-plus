@@ -1,4 +1,4 @@
-import { getDirectPDFObj } from 'utils';
+import { getDirectPDFObj, toArrayBuffer } from 'utils';
 import { Notice, TFile } from 'obsidian';
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFRef, PDFString, PDFNumber, PDFPageLeaf, PDFNull } from '@cantoo/pdf-lib';
 
@@ -168,7 +168,7 @@ export class PDFOutlines {
 
         // Save the modified PDF document
         const buffer = await outlines.doc.save();
-        await app.vault.modifyBinary(file, buffer);
+        await app.vault.modifyBinary(file, toArrayBuffer(buffer));
     }
 
     static async findAndProcessOutlineItem(item: PDFOutlineTreeNode, processor: (item: PDFOutlineItem) => void, file: TFile, plugin: PDFPlus) {
@@ -186,7 +186,7 @@ export class PDFOutlines {
 
         // Save the modified PDF document
         const buffer = await outlines.doc.save();
-        await app.vault.modifyBinary(file, buffer);
+        await app.vault.modifyBinary(file, toArrayBuffer(buffer));
     }
 }
 

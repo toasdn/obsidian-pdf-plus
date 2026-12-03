@@ -7,6 +7,7 @@ import { PDFOutlineTreeNode, PDFViewerChild } from 'typings';
 import { PDFViewerBacklinkVisualizer } from 'backlink-visualizer';
 import { PDFBacklinkCache } from 'lib/pdf-backlink-index';
 import { addProductMenuItems, getSelectedItemsRecursive, fixOpenSubmenu, registerVimKeybindsToMenu } from 'utils/menu';
+import { toArrayBuffer } from 'utils';
 import { DEFAULT_SETTINGS, NamedTemplate } from 'settings';
 import { ColorPalette } from 'color-palette';
 import { PDFPlusComponent } from 'lib/component';
@@ -266,7 +267,7 @@ export const onOutlineItemContextMenu = (plugin: PDFPlus, child: PDFViewerChild,
                                 destItem.appendChild(itemToMove);
                                 destItem.sortChildren();
                                 const buffer = await outlines.doc.save();
-                                await app.vault.modifyBinary(file, buffer);
+                                await app.vault.modifyBinary(file, toArrayBuffer(buffer));
                             });
                     });
             })
